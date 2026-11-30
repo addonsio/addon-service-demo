@@ -52,5 +52,8 @@ DEPENDENCIES
   puma (~> 6.2)
   sinatra
 
+RUBY VERSION
+   ruby 3.3.11p205
+
 BUNDLED WITH
    2.4.3
