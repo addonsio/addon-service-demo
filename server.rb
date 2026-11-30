@@ -154,6 +154,13 @@ put '/addonsio/resources/:uuid' do
   begin
     payload = JSON.parse(request.body.read)
 
+    # Refuse a change that cannot be applied with a 422 and a message for the user
+    plan = payload['plan'].to_s.split(':').last
+    if ENV.fetch('ADDON_SERVICE_REFUSE_PLANS', '').split(',').include?(plan)
+      status 422
+      return JSON.dump(message: "The demo service cannot change to the #{plan} plan.")
+    end
+
     # Change the plan internally using payload['plan'] and params[:uuid]
     # ...
 
